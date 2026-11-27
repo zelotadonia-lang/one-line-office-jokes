@@ -3,7 +3,7 @@
 Writes the tournament-winning one-line office joke to /output/entry.txt:
 a Monday meeting that opens with "let's keep this short" and ends with a
 40-slide deck on why meetings are too long. Two beats, one line, 115
-characters, no trailing newline so the file is exactly the joke.
+characters, and no trailing newline, so the file holds exactly the joke.
 
 Python 3, no dependencies, no network.
 """
@@ -16,6 +16,7 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Guard keeps the entry within the bounty limit of 1-199 characters.
     if not 1 <= len(ENTRY) <= 199:
         raise SystemExit(f"entry is {len(ENTRY)} characters, outside 1-199")
     if "\n" in ENTRY:
